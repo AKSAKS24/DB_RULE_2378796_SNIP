@@ -1,0 +1,10 @@
+{
+    "pgm_name": "ZTEST_RULE_2378796_COMBINED",
+    "inc_name": "ZTEST_RULE_2378796_COMB_INC",
+    "type": "PROG",
+    "name": "MAIN_BLOCK",
+    "class_implementation": "",
+    "start_line": 5,
+    "end_line": 200,
+    "code": "DATA lt_marc1 TYPE TABLE OF marc.\nDATA lt_marc2 TYPE TABLE OF marc.\nDATA lt_marc_ok TYPE TABLE OF marc.\nDATA lt_join_bad TYPE TABLE OF mara.\nDATA lt_join_ok TYPE TABLE OF mara.\nSELECT stawn FROM marc INTO TABLE lt_marc1.\nSELECT expme stawn FROM marc INTO TABLE lt_marc2.\nSELECT marc~stawn marc~expme FROM marc INTO TABLE lt_marc1.\nSELECT matnr FROM marc INTO TABLE lt_marc_ok.\nSELECT a~matnr b~stawn FROM mara AS a INNER JOIN marc AS b ON a~matnr = b~matnr INTO TABLE lt_join_bad.\nSELECT a~matnr b~matnr FROM mara AS a INNER JOIN marc AS b ON a~matnr = b~matnr INTO TABLE lt_join_ok.\n"
+}
